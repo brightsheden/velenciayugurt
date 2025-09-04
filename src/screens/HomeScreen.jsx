@@ -1,0 +1,158 @@
+import React, { useState } from 'react';
+import { Menu, X, Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
+import Footer from '../components/Footer';
+
+const HomeScreen = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+const products = [
+  {
+    id: 1,
+    name: "Traditional Plain",
+    category: "Traditional",
+    description: "Authentic Greek yogurt made with traditional methods",
+    image: "https://images.unsplash.com/photo-1669170882518-9f82b69db305?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    price: 1500
+  },
+  {
+    id: 2,
+    name: "Honey & Vanilla",
+    category: "Flavored", 
+    description: "Creamy yogurt with Mediterranean honey and vanilla",
+    image: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=400&h=400&fit=crop",
+    price: 2000
+  },
+  {
+    id: 3,
+    name: "Mediterranean Blend",
+    category: "Special Edition",
+    description: "Limited edition with figs, almonds and olive oil",
+    image: "https://plus.unsplash.com/premium_photo-1666920429649-7562049bb713?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
+    price: 2500
+  }
+];
+  return (
+    <div className="min-h-screen bg-white">
+      {/* Header & Navigation */}
+      <header className="fixed w-full top-0 z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+        <nav className="container mx-auto px-4 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo */}
+            <div className="text-2xl font-bold text-blue-800" style={{fontFamily: 'Playfair Display, serif'}}>
+              Valencia Greek Yogurt
+            </div>
+            
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-8">
+              <a href="#home" className="text-gray-700 hover:text-blue-800 transition-colors">Home</a>
+              <a href="#products" className="text-gray-700 hover:text-blue-800 transition-colors">Products</a>
+              <a href="#about" className="text-gray-700 hover:text-blue-800 transition-colors">About Us</a>
+              <a href="#contact" className="text-gray-700 hover:text-blue-800 transition-colors">Contact</a>
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button 
+              className="md:hidden text-blue-800"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
+
+          {/* Mobile Navigation */}
+          {isMenuOpen && (
+            <div className="md:hidden mt-4 pb-4 border-t border-gray-200">
+              <div className="flex flex-col space-y-4 pt-4">
+                <a href="#home" className="text-gray-700 hover:text-blue-800 transition-colors">Home</a>
+                <a href="#products" className="text-gray-700 hover:text-blue-800 transition-colors">Products</a>
+                <a href="#about" className="text-gray-700 hover:text-blue-800 transition-colors">About Us</a>
+                <a href="#contact" className="text-gray-700 hover:text-blue-800 transition-colors">Contact</a>
+              </div>
+            </div>
+          )}
+        </nav>
+      </header>
+
+      {/* Hero Section */}
+      <section
+  id="home"
+  className="relative h-screen flex items-center justify-center"
+  style={{
+    backgroundImage: "url('https://images.unsplash.com/photo-1669170882518-9f82b69db305?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  }}
+>
+  <div className="absolute inset-0 bg-white/60"></div>
+  <div className="relative text-center px-4 max-w-4xl mx-auto z-10">
+    <h1
+      className="text-5xl md:text-7xl font-bold text-blue-800 mb-6"
+      style={{ fontFamily: 'Playfair Display, serif' }}
+    >
+      Valencia Greek Yogurt
+    </h1>
+    <p className="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed">
+      Crafted with Mediterranean tradition, made with passion for authentic taste and premium quality
+    </p>
+    <button className="bg-blue-800 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+      Discover Our Products
+    </button>
+  </div>
+</section>
+
+      {/* Product Showcase */}
+      <section id="products" className="py-20 bg-blue-50/30">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-blue-800 mb-4" style={{fontFamily: 'Playfair Display, serif'}}>
+              Our Products
+            </h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+              Discover our range of authentic Greek yogurts, each crafted with care and Mediterranean tradition
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+            {products.map((product) => (
+              <div 
+                key={product.id}
+                className="group bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-all duration-300 hover:-translate-y-2"
+              >
+                <div className="aspect-square overflow-hidden">
+                  <img 
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-300"
+                  />
+                </div>
+                <div className="p-6">
+  <div className="text-sm text-blue-600 font-semibold mb-2">
+    {product.category}
+  </div>
+  <h3 className="text-xl font-bold text-gray-800 mb-3" style={{fontFamily: 'Playfair Display, serif'}}>
+    {product.name}
+  </h3>
+  <p className="text-gray-600 mb-2">
+    {product.description}
+  </p>
+  <div className="text-lg font-bold text-blue-800 mb-4">₦{product.price}</div>
+  <button
+    className="bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+    onClick={() => window.location.href = `/product/${product.id}`}
+  >
+    Buy Now
+  </button>
+</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      {/* Footer */}
+      <Footer/>
+     
+    </div>
+  );
+};
+
+export default HomeScreen;
