@@ -45,7 +45,7 @@ const ProductDetails = () => {
   const handleOrder = () => {
     const total = product.price * quantity;
     const message = `Hello! I want to order:\n\nProduct: ${product.name}\nPrice: ₦${product.price}\nQuantity: ${quantity}\nTotal: ₦${total}\n\nDescription: ${product.description}`;
-    const whatsappUrl = `https://wa.me/2341234556?text=${encodeURIComponent(
+    const whatsappUrl = `https://wa.me/+2349083551998?text=${encodeURIComponent(
       message
     )}`;
     window.open(whatsappUrl, "_blank");

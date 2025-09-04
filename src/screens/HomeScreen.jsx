@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Menu, X, Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import Footer from '../components/Footer';
+import { Link } from 'react-router-dom';
 
 const HomeScreen = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -74,31 +75,46 @@ const products = [
       </header>
 
       {/* Hero Section */}
-      <section
+          <section
   id="home"
   className="relative h-screen flex items-center justify-center"
   style={{
-    backgroundImage: "url('https://images.unsplash.com/photo-1669170882518-9f82b69db305?q=80&w=1150&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D')",
+    backgroundImage:
+      "url('https://images.unsplash.com/photo-1669170882518-9f82b69db305?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.1.0')",
     backgroundSize: "cover",
     backgroundPosition: "center",
   }}
 >
-  <div className="absolute inset-0 bg-white/60"></div>
-  <div className="relative text-center px-4 max-w-4xl mx-auto z-10">
+  {/* Black Overlay */}
+  <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/80"></div>
+
+  {/* Content */}
+  <div className="relative text-center px-6 sm:px-8 max-w-4xl mx-auto z-10">
     <h1
-      className="text-5xl md:text-7xl font-bold text-blue-800 mb-6"
-      style={{ fontFamily: 'Playfair Display, serif' }}
+      className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white mb-6 drop-shadow-md tracking-tight"
+      style={{ fontFamily: "Playfair Display, serif" }}
     >
       Valencia Greek Yogurt
     </h1>
-    <p className="text-xl md:text-2xl text-gray-700 mb-8 leading-relaxed">
-      Crafted with Mediterranean tradition, made with passion for authentic taste and premium quality
+
+    <p className="text-lg sm:text-xl md:text-2xl text-gray-200 mb-10 leading-relaxed font-light">
+      Crafted with{" "}
+      <span className="font-semibold text-blue-300">Mediterranean tradition</span>, 
+      made with passion for authentic taste and{" "}
+      <span className="italic">premium quality</span>.
     </p>
-    <button className="bg-blue-800 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
-      Discover Our Products
-    </button>
+
+    <div className="flex justify-center">
+      <a
+        href="#products"
+        className="bg-blue-800 text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-blue-700 transform hover:scale-105 transition-all duration-300 shadow-xl"
+      >
+        Discover Our Products
+      </a>
+    </div>
   </div>
 </section>
+
 
       {/* Product Showcase */}
       <section id="products" className="py-20 bg-blue-50/30">
@@ -136,12 +152,15 @@ const products = [
     {product.description}
   </p>
   <div className="text-lg font-bold text-blue-800 mb-4">₦{product.price}</div>
-  <button
-    className="bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
-    onClick={() => window.location.href = `/product/${product.id}`}
+  <Link to={`/product/${product.id}`}>
+    <button
+    className="bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors w-full"
+
   >
     Buy Now
   </button>
+  </Link>
+
 </div>
               </div>
             ))}
