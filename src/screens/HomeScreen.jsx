@@ -2,9 +2,13 @@ import React, { useState } from 'react';
 import { Menu, X, Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import Footer from '../components/Footer';
 import { Link } from 'react-router-dom';
+import { CartStore } from '../state/store';
+import Cart from '../components/Cart';
+import { FaBagShopping } from 'react-icons/fa6';
 
 const HomeScreen = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
 
 const products = [
   {
@@ -32,6 +36,21 @@ const products = [
     price: 2500
   }
 ];
+
+  const handleAddToCart = (product) => {
+    CartStore.update(s => {
+      const existing = s.cart.find(item => item.id === product.id);
+      if (existing) {
+        s.cart = s.cart.map(item =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        );
+      } else {
+        s.cart = [...s.cart, { ...product, quantity: 1 }];
+      }
+    });
+    setCartOpen(true);
+  };
+
   return (
     <div className="min-h-screen bg-white">
       {/* Header & Navigation */}
@@ -42,7 +61,6 @@ const products = [
             <div className="text-2xl font-bold text-blue-800" style={{fontFamily: 'Playfair Display, serif'}}>
               Valencia Greek Yogurt
             </div>
-            
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-8">
               <a href="#home" className="text-gray-700 hover:text-blue-800 transition-colors">Home</a>
@@ -50,7 +68,13 @@ const products = [
               <a href="#about" className="text-gray-700 hover:text-blue-800 transition-colors">About Us</a>
               <a href="#contact" className="text-gray-700 hover:text-blue-800 transition-colors">Contact</a>
             </div>
-
+            {/* Cart Button */}
+            <button className="ml-4 relative" onClick={() => setCartOpen(true)}>
+              <span className="material-icons text-blue-800 text-2xl flex items-center"><FaBagShopping/></span>
+              <span className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 text-xs">
+                {CartStore.useState(s => s.cart.length)}
+              </span>
+            </button>
             {/* Mobile Menu Button */}
             <button 
               className="md:hidden text-blue-800"
@@ -59,7 +83,6 @@ const products = [
               {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
-
           {/* Mobile Navigation */}
           {isMenuOpen && (
             <div className="md:hidden mt-4 pb-4 border-t border-gray-200">
@@ -73,9 +96,8 @@ const products = [
           )}
         </nav>
       </header>
-
       {/* Hero Section */}
-          <section
+      <section
   id="home"
   className="relative h-screen flex items-center justify-center"
   style={{
@@ -127,7 +149,6 @@ const products = [
               Discover our range of authentic Greek yogurts, each crafted with care and Mediterranean tradition
             </p>
           </div>
-
           <div className="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
             {products.map((product) => (
               <div 
@@ -142,26 +163,32 @@ const products = [
                   />
                 </div>
                 <div className="p-6">
-  <div className="text-sm text-blue-600 font-semibold mb-2">
-    {product.category}
-  </div>
-  <h3 className="text-xl font-bold text-gray-800 mb-3" style={{fontFamily: 'Playfair Display, serif'}}>
-    {product.name}
-  </h3>
-  <p className="text-gray-600 mb-2">
-    {product.description}
-  </p>
-  <div className="text-lg font-bold text-blue-800 mb-4">₦{product.price}</div>
-  <Link to={`/product/${product.id}`}>
-    <button
-    className="bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors w-full"
-
-  >
-    Buy Now
-  </button>
-  </Link>
-
-</div>
+                  <div className="text-sm text-blue-600 font-semibold mb-2">
+                    {product.category}
+                  </div>
+                  <h3 className="text-xl font-bold text-gray-800 mb-3" style={{fontFamily: 'Playfair Display, serif'}}>
+                    {product.name}
+                  </h3>
+                  <p className="text-gray-600 mb-2">
+                    {product.description}
+                  </p>
+                  <div className="text-lg font-bold text-blue-800 mb-4">₦{product.price}</div>
+                  <div className="flex gap-2">
+                    <Link to={`/product/${product.id}`} className="flex-1">
+                      <button
+                        className="bg-blue-800 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-700 transition-colors w-full"
+                      >
+                        Buy Now
+                      </button>
+                    </Link>
+                    <button
+                      className="bg-green-600 text-white px-4 py-2 rounded-lg font-semibold hover:bg-green-700 transition-colors w-full"
+                      onClick={() => handleAddToCart(product)}
+                    >
+                      Add to Cart
+                    </button>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
@@ -169,7 +196,7 @@ const products = [
       </section>
       {/* Footer */}
       <Footer/>
-     
+      {cartOpen && <Cart onClose={() => setCartOpen(false)} />}
     </div>
   );
 };

@@ -8,3 +8,7 @@ export const UserStore = new Store({
   user: userInfoFromStorage,        // Initialize user from localStorage
   isLoggedIn: !!userInfoFromStorage // Initialize isLoggedIn based on localStorage
 });
+// stores/CartStore.js
+export const CartStore = new Store({
+  cart: [], // Array of {id, name, price, image, quantity}
+});

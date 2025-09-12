@@ -3,6 +3,8 @@ import { ArrowLeft } from "lucide-react";
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import Footer from "../components/Footer";
+import { CartStore } from "../state/store";
+import Cart from "../components/Cart";
 
 const products = [
   {
@@ -39,6 +41,7 @@ const ProductDetails = () => {
   const navigate = useNavigate();
   const product = products.find((p) => p.id === parseInt(id));
   const [quantity, setQuantity] = useState(1);
+  const [cartOpen, setCartOpen] = useState(false);
 
   if (!product) return <div className="p-6 text-center">Product not found</div>;
 
@@ -49,6 +52,20 @@ const ProductDetails = () => {
       message
     )}`;
     window.open(whatsappUrl, "_blank");
+  };
+
+  const handleAddToCart = () => {
+    CartStore.update(s => {
+      const existing = s.cart.find(item => item.id === product.id);
+      if (existing) {
+        s.cart = s.cart.map(item =>
+          item.id === product.id ? { ...item, quantity: item.quantity + quantity } : item
+        );
+      } else {
+        s.cart = [...s.cart, { ...product, quantity }];
+      }
+    });
+    setCartOpen(true);
   };
 
   return (
@@ -104,18 +121,27 @@ const ProductDetails = () => {
                 +
               </button>
             </div>
-            <Button
-              onClick={handleOrder}
-              className="w-full bg-blue-800 text-white py-3 text-sm md:text-base rounded-lg"
-            >
-              Order VIA WHATSAPP – ₦
-              {(product.price * quantity).toLocaleString()}
-            </Button>
+            <div className="flex gap-2">
+              <Button
+                onClick={handleOrder}
+                className="w-full bg-blue-800 text-white py-3 text-sm md:text-base rounded-lg"
+              >
+                Order VIA WHATSAPP – ₦
+                {(product.price * quantity).toLocaleString()}
+              </Button>
+              <Button
+                onClick={handleAddToCart}
+                className="w-full bg-green-600 text-white py-3 text-sm md:text-base rounded-lg"
+              >
+                Add to Cart
+              </Button>
+            </div>
           </div>
         </div>
       </div>
 
       <Footer />
+      {cartOpen && <Cart onClose={() => setCartOpen(false)} />}
     </div>
   );
 };
