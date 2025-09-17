@@ -1,14 +1,22 @@
-// stores/UserStore.js
 import { Store } from 'pullstate';
 const userInfoFromStorage = localStorage.getItem("userInfo")
   ? JSON.parse(localStorage.getItem("userInfo"))
   : null;
 
 export const UserStore = new Store({
-  user: userInfoFromStorage,        // Initialize user from localStorage
-  isLoggedIn: !!userInfoFromStorage // Initialize isLoggedIn based on localStorage
+  user: userInfoFromStorage,
+  isLoggedIn: !!userInfoFromStorage
 });
-// stores/CartStore.js
+
+const cartFromStorage = localStorage.getItem("cart")
+  ? JSON.parse(localStorage.getItem("cart"))
+  : [];
+
 export const CartStore = new Store({
-  cart: [], // Array of {id, name, price, image, quantity}
+  cart: cartFromStorage,
+});
+
+// Persist cart changes to localStorage
+CartStore.subscribe(s => {
+  localStorage.setItem("cart", JSON.stringify(s.cart));
 });

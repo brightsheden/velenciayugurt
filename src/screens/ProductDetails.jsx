@@ -1,10 +1,11 @@
 import { Button } from "@material-tailwind/react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ShoppingBag } from "lucide-react";
 import React, { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, Link } from "react-router-dom";
 import Footer from "../components/Footer";
 import { CartStore } from "../state/store";
 import Cart from "../components/Cart";
+import { FaBagShopping } from "react-icons/fa6";
 
 const products = [
   {
@@ -71,13 +72,26 @@ const ProductDetails = () => {
   return (
     <div className="bg-gray-100 min-h-screen flex flex-col">
       {/* Header */}
-      <div className="bg-white shadow-md sticky top-0 z-10">
-        <div className="flex items-center gap-3 px-4 py-3 container mx-auto">
+      <div className="bg-white shadow-md sticky top-0 z-10 ">
+        <div className="flex justify-between items-center px-4 py-3 container mx-auto">
+      <div className="flex items-center gap-3  ">
           <button onClick={() => navigate(-1)}>
             <ArrowLeft className="text-gray-700 w-6 h-6" />
           </button>
           <h2 className="font-semibold text-lg md:text-xl">Product Details</h2>
         </div>
+        <Link to="/cart" >
+         <button className="ml-4 relative">
+                      <span className="material-icons text-blue-800 text-2xl flex items-center"><FaBagShopping/></span>
+                      <span className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 text-xs">
+                        {CartStore.useState(s => s.cart.length)}
+                      </span>
+                    </button>
+        </Link>
+
+        </div>
+        
+        
       </div>
 
       {/* Main Content */}

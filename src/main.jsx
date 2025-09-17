@@ -8,6 +8,7 @@ import {
 } from "react-router-dom";
 import HomeScreen from './screens/HomeScreen.jsx';
 import ProductDetails from './screens/ProductDetails.jsx';
+import Cart from './components/Cart.jsx';
 
 
 
@@ -19,6 +20,10 @@ const router = createBrowserRouter([
   {
     path:"product/:id",
     element:<ProductDetails/>
+  },
+  {
+    path: "/cart",
+    element: <Cart />
   }
   
 ]);

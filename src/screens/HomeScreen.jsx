@@ -1,14 +1,19 @@
 import React, { useState } from 'react';
 import { Menu, X, Instagram, Facebook, Twitter, Mail, Phone, MapPin } from 'lucide-react';
 import Footer from '../components/Footer';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { CartStore } from '../state/store';
 import Cart from '../components/Cart';
 import { FaBagShopping } from 'react-icons/fa6';
 
 const HomeScreen = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [cartOpen, setCartOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false); 
+
+  const navigate = useNavigate()
+  const handleNavigate = ()=>{
+    navigate("/cart")
+  }
 
 const products = [
   {
@@ -69,7 +74,7 @@ const products = [
               <a href="#contact" className="text-gray-700 hover:text-blue-800 transition-colors">Contact</a>
             </div>
             {/* Cart Button */}
-            <button className="ml-4 relative" onClick={() => setCartOpen(true)}>
+            <button className="ml-4 relative" onClick={() => handleNavigate()}>
               <span className="material-icons text-blue-800 text-2xl flex items-center"><FaBagShopping/></span>
               <span className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full px-2 text-xs">
                 {CartStore.useState(s => s.cart.length)}
@@ -196,7 +201,7 @@ const products = [
       </section>
       {/* Footer */}
       <Footer/>
-      {cartOpen && <Cart onClose={() => setCartOpen(false)} />}
+      {/* {cartOpen && <Cart onClose={() => setCartOpen(false)} />} */}
     </div>
   );
 };
